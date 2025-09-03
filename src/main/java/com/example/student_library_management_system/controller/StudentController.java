@@ -22,7 +22,31 @@ public class StudentController {
 
     @GetMapping("/findall")
     public List<Student> findAllStudents(){
-        List<Student> studentList= studentService.getAllStudent();
+        try {
+            List<Student> studentList = studentService.getAllStudent();
+            return studentList;
+        }catch (Exception e){
+            System.out.println("Exception occurred : "+e.getMessage());
+            return null;
+        }
+    }
+
+    @GetMapping("/findByPage")
+    public List<Student> getAllStudentByPagination(@RequestParam int pageNo, @RequestParam int pageSize){
+        List<Student> studentList = studentService.getStudentByPagination(pageNo,pageSize);
         return studentList;
     }
+
+    @GetMapping("/findByEmail")
+    public Student getStudentByEmail(@RequestParam String email){
+        Student studentList = studentService.getStudentByEmail(email);
+        return studentList;
+    }
+
+    @GetMapping("/findByDept")
+    public List<Student> getStudentByDept(@RequestParam String dept){
+        List<Student> studentList = studentService.getStudentByDept(dept);
+        return studentList;
+    }
+
 }
